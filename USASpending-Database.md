@@ -50,9 +50,16 @@ sudo -i -u postgres pg_restore \
 
 ```
 
-## Create distinct_uei Table
+## Create Distinct Tables
+The following commands will create lookup tables with distinct values.
+```sql
+create table distinct_uei as select distinct(awardee_or_recipient_uei) as uei from raw.source_procurement_transaction;
+create table distinct_customers as select distinct(funding_agency_name) as customer from raw.source_procurement_transaction;
+```
+These SQL statements can take some time to execute. You can wrap them as a standalone process like this:
 ```shell
 sudo -i -u postgres nohup psql usaspending_20240208 -c "create table distinct_uei as select distinct(awardee_or_recipient_uei) as uei from raw.source_procurement_transaction;" &
+sudo -i -u postgres nohup psql usaspending_20240208 -c "create table distinct_customers as select distinct(funding_agency_name) as customer from raw.source_procurement_transaction;" &
 ```
 
 ## Create Indexes
