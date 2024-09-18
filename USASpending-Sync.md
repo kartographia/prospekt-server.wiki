@@ -15,8 +15,8 @@ The sync process for the prospekt server is as follows:
 
 Example:
 ```shell
-sudo mkdir -p /data/downloads/spending/20240908
-cd /data/downloads/spending/20240908
+sudo mkdir -p /data/downloads/USASpending/20240908
+cd /data/downloads/USASpending/20240908
 sudo wget https://files.usaspending.gov/database_download/usaspending-db_20240908.zip
 unzip usaspending-db_20240908.zip
 
