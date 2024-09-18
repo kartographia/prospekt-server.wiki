@@ -3,7 +3,7 @@ The USASpending Database is a public database of US Government contracts that is
 1. Download the data (PostgreSQL backup)
 1. Create a new database in which to load the backup
 1. Identify items to restore
-1. Restore the backup, either partially or fully
+1. Restore the backup
 
 
 ## Step 1: Download Data
