@@ -4,6 +4,8 @@ The USASpending Database is a public database of US Government contracts that is
 1. Create a new database in which to load the backup
 1. Identify items to restore
 1. Restore the backup
+1. Create Indexes
+1. Create Distinct Tables
 
 
 ## Step 1: Download Data
@@ -101,3 +103,27 @@ sudo -i -u postgres pg_restore \
 /data/downloads/spending/2024-09-08
 
 ```
+
+## Step 5: Create Indexes
+
+```sql
+SELECT * FROM pg_indexes WHERE schemaname='raw' and tablename='source_procurement_transaction' ORDER BY indexname;
+CREATE INDEX idx_procurement_transaction_recipient_uei ON raw.source_procurement_transaction(awardee_or_recipient_uei);
+```
+
+
+## Step 6: Create Distinct Tables
+
+The following commands will create lookup tables with distinct values:
+```sql
+create table distinct_uei as select distinct(awardee_or_recipient_uei) as uei from raw.source_procurement_transaction;
+create table distinct_customers as select distinct(funding_agency_name) as customer from raw.source_procurement_transaction;
+```
+
+These SQL statements can take some time to execute. You can wrap them as a standalone process like this:
+```sql
+sudo -i -u postgres nohup psql usaspending_20240908 -c "create table distinct_uei as select distinct(awardee_or_recipient_uei) as uei from raw.source_procurement_transaction;" &
+sudo -i -u postgres nohup psql usaspending_20240908 -c "create table distinct_customers as select distinct(funding_agency_name) as customer from raw.source_procurement_transaction;" &
+```
+
+
