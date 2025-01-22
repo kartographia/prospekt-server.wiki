@@ -42,7 +42,7 @@ sudo -i -u postgres psql -c "CREATE ROLE etl_user WITH CREATEDB CREATEROLE;"
 ```
 
 
-### Create database
+### Create Database
 There are a number of different ways to create a database in PostgreSQL. This is one example using the command line:
 ```shell
 sudo -i -u postgres psql -c "create database usaspending;"
@@ -105,10 +105,24 @@ sudo -i -u postgres pg_restore \
 ```
 
 ## Step 5: Create Indexes
-
+Check what indexes exist on the `source_procurement_transaction` table:
 ```sql
 SELECT * FROM pg_indexes WHERE schemaname='raw' and tablename='source_procurement_transaction' ORDER BY indexname;
+```
+
+Add indexes as needed. Example:
+```sql
+-- awardee_or_recipient_uei, ultimate_parent_uei
 CREATE INDEX idx_procurement_transaction_recipient_uei ON raw.source_procurement_transaction(awardee_or_recipient_uei);
+CREATE INDEX idx_procurement_transaction_parent_uei ON raw.source_procurement_transaction(ultimate_parent_uei);
+
+-- created_at, updated_at, last_modified
+CREATE INDEX idx_procurement_transaction_created_at ON raw.source_procurement_transaction(created_at);
+CREATE INDEX idx_procurement_transaction_updated_at ON raw.source_procurement_transaction(updated_at);
+CREATE INDEX idx_procurement_transaction_last_modified ON raw.source_procurement_transaction(last_modified);
+
+-- piid
+CREATE INDEX idx_procurement_transaction_piid ON raw.source_procurement_transaction(piid);
 ```
 
 
